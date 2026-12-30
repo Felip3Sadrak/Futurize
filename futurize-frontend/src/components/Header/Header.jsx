@@ -6,7 +6,7 @@ function Header() {
   return (
     <div className={styles.Header}>
       <div className={styles.Logo}>FUTURIZE</div>
-      <Avatar className={styles.ImgPessoa} sx={{ bgcolor: '#fff', color: '#3767d4', fontWeight: 700 }}>
+      <Avatar className={styles.ImgPessoa} sx={{ bgcolor: '#3b5bfd', color: '#fff', fontWeight: 700, fontSize: '0.95rem' }}>
         F
       </Avatar>
       <div className={styles.OpcoesIcon}>

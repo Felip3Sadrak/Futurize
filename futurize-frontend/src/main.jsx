@@ -24,7 +24,11 @@ const theme = createTheme({
       },
     },
     MuiPaper: { styleOverrides: { root: { borderRadius: 16 } } },
-    MuiDialog: { styleOverrides: { paper: { borderRadius: 20, margin: 16 } } },
+    MuiDialog: {
+      styleOverrides: {
+        paper: { borderRadius: 20, margin: 16, width: 'min(560px, calc(100vw - 32px))' },
+      },
+    },
     MuiTextField: { styleOverrides: { root: { marginTop: 8, marginBottom: 8 } } },
   },
 });

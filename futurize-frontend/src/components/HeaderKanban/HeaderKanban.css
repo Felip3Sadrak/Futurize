@@ -1,22 +1,23 @@
+/* Barra do projeto no Kanban — branca e limpa */
 .container-header-kanban {
   min-height: 56px;
   padding: 8px clamp(12px, 3vw, 28px);
-  background: linear-gradient(90deg, #3767d4, #407bff 60%, #6ac2ff 140%);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  box-shadow: 0 8px 20px rgba(55, 103, 212, 0.2);
 }
 
 .nome-header-kanban {
-  color: white;
-  font-size: clamp(1rem, 3vw, 1.25rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #0f172a;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -27,21 +28,31 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 30px;
+  gap: 2px;
+  font-size: 28px;
+  color: #64748b;
 }
-
+/* avatares sobrepostos */
+.integrantes-header-kanban .MuiAvatar-root {
+  margin-left: -8px;
+  border: 2px solid #fff;
+  width: 34px;
+  height: 34px;
+  font-size: 0.8rem;
+}
 .integrantes-header-kanban > svg {
   cursor: pointer;
+  margin-left: 6px;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
+.integrantes-header-kanban > svg:hover { color: #2b3fd6; transform: scale(1.12); }
 
-.list {
-  padding: 0.8rem;
-}
+.list { padding: 0.8rem; }
 
 .Estrela,
 .Lixo {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: #f1f5ff;
+  color: #475569;
   border-radius: 10px;
   width: 36px;
   height: 36px;
@@ -49,7 +60,11 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
+.Estrela:hover { background: #e3e9ff; color: #d97706; }
+.Lixo:hover { background: #fee2e2; color: #b91c1c; }
 
 .group-list {
   max-height: 300px;

@@ -8,8 +8,8 @@ export const Container = styled.div`
   flex: 0 0 300px;
   width: 300px;
   scroll-snap-align: start;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid #e2e8f0;
   border-radius: 18px;
   opacity: ${(props) => (props.done ? 0.6 : 1)};
 
@@ -21,14 +21,29 @@ export const Container = styled.div`
     margin-bottom: 6px;
 
     h2 {
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #475569;
       padding: 0 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .count-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     button {

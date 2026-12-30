@@ -189,7 +189,10 @@ export default function List({ data, index: listIndex, tasks, allocatedUsers }) 
       {(provided, snapshot) => (
         <Container>
           <header>
-            <h2>{data.title}</h2>
+            <h2>
+              {data.title}
+              <span className="count-badge">{tasks.length}</span>
+            </h2>
 
             {data.creatable && (
               <Buttons

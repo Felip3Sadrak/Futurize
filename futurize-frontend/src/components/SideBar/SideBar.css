@@ -1,6 +1,7 @@
 @import "../../../public/assets/css/colors.css";
 @import "../../../public/assets/css/variaveis.css";
 
+/* Layout logado — sidebar clara e limpa */
 .menu-lateral {
   display: flex;
   align-items: stretch;
@@ -12,17 +13,24 @@
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: hidden;
+  animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .sidebar-menu {
-  background: linear-gradient(180deg, #3767d4 0%, #407bff 55%, #5b8cff 100%);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid #e2e8f0;
+  color: #334155;
   height: calc(100dvh - 57px);
   position: sticky;
   top: 57px;
   flex: 0 0 auto;
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 8px 0 24px rgba(55, 103, 212, 0.18);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
   z-index: 5;
 }
@@ -30,61 +38,64 @@
 .top_section-menu {
   display: flex;
   align-items: center;
-  padding: 18px 15px 10px;
+  padding: 16px 14px 8px;
 }
 
 .bars-menu {
   display: flex;
-  font-size: 25px;
+  font-size: 24px;
   cursor: pointer;
-  padding: 6px;
+  padding: 7px;
   border-radius: 10px;
+  color: #64748b;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .bars-menu:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #eef2ff;
+  color: #2b3fd6;
 }
 
 .link-menu {
   display: flex;
   align-items: center;
-  color: rgba(255, 255, 255, 0.92);
-  padding: 11px 15px;
-  margin: 2px 8px;
+  color: #475569;
+  padding: 10px 14px;
+  margin: 3px 8px;
   border-radius: 12px;
-  gap: 15px;
+  gap: 14px;
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
 
 .link-menu:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  transform: translateX(2px);
+  background: #f1f5ff;
+  color: #2b3fd6;
 }
 
 .active-menu {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
+  background: #e3e9ff;
+  color: #2b3fd6;
   font-weight: 600;
 }
+.active-menu .icon-menu { color: #3b5bfd; }
 
-.link-menu.logout {
-  margin-top: 1rem;
-}
+.link-menu.logout { margin-top: 1rem; }
+.link-menu.logout:hover { background: #fef2f2; color: #b91c1c; }
 
 .icon-menu,
 .link_text-menu {
-  font-size: 16px;
+  font-size: 15px;
 }
+.icon-menu { display: flex; align-items: center; color: #94a3b8; }
+.link-menu:hover .icon-menu { color: #3b5bfd; }
+.link-menu.logout:hover .icon-menu { color: #dc2626; }
 
 @media (max-width: 640px) {
-  .sidebar-menu {
-    box-shadow: 4px 0 16px rgba(55, 103, 212, 0.18);
-  }
   .link-menu {
-    padding: 11px 12px;
+    padding: 10px 12px;
     gap: 12px;
+    margin: 3px 6px;
   }
 }

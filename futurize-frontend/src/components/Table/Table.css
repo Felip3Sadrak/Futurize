@@ -3,7 +3,8 @@
 
 .table {
   margin: clamp(1rem, 4vw, 2.5rem);
-  background: rgba(255, 255, 255, 0.75);
+  animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: clamp(1rem, 3vw, 1.75rem);
@@ -64,11 +65,11 @@
 }
 
 .row {
-  background: linear-gradient(90deg, #3767d4, #407bff);
+  background: #eef2ff;
 }
 
 .cel {
-  color: var(--white) !important;
+  color: #3730a3 !important;
   font-weight: 600 !important;
   white-space: nowrap;
 }
