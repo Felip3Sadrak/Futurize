@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import React from 'react';
 import SiteInicial from '../pages/site-inicial';
 import Login from '../pages/login';
@@ -8,6 +8,7 @@ import Kanban from '../pages/kanban';
 import useAuth from '../hooks/useAuth';
 import App from '../Teste';
 import { AuthProvider } from '../context/auth';
+import { Dashboard, Calendario, Configuracoes } from '../pages/extras';
 
 const PrivateRoute = ({ children }) => {
   const { signed } = useAuth();
@@ -39,6 +40,10 @@ export default function AppRoutes() {
               <Kanban />
             </PrivateRoute>}
           />
+          <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+          <Route path="/calendario" element={<PrivateRoute><Calendario /></PrivateRoute>} />
+          <Route path="/configuracoes" element={<PrivateRoute><Configuracoes /></PrivateRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </Router>

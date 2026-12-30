@@ -1,0 +1,153 @@
+/* Dashboard / Calendário / Configurações */
+.extra-wrap {
+  margin: clamp(1rem, 4vw, 2.5rem);
+  max-width: 1080px;
+}
+.extra-wrap.narrow { max-width: 560px; }
+.extra-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+.extra-sub { color: #64748b; margin: 0.4rem 0 1.5rem; }
+.extra-center { display: flex; justify-content: center; padding: 3rem 0; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+.stat-card strong { font-size: 1.8rem; font-weight: 800; color: #2b3fd6; }
+.stat-card span { color: #64748b; font-size: 0.9rem; }
+.stat-card.danger strong { color: #dc2626; }
+
+.extra-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1.25rem;
+}
+.extra-card h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.9rem; }
+.extra-empty { color: #64748b; }
+
+.extra-list { list-style: none; display: flex; flex-direction: column; }
+.extra-list li + li { border-top: 1px solid #eef2f7; }
+.extra-link {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.8rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-radius: 10px;
+  font: inherit;
+}
+.extra-link:hover { background: #f1f5ff; }
+.extra-item-title { font-weight: 600; color: #0f172a; }
+.extra-item-meta { font-size: 0.85rem; color: #64748b; }
+.extra-list > li:not(:has(.extra-link)) { padding: 0.8rem 0.4rem; display: flex; flex-direction: column; gap: 0.15rem; }
+
+/* calendário */
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.cal-head strong { text-transform: capitalize; font-size: 1.05rem; }
+.cal-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #334155;
+}
+.cal-nav:hover { background: #eef2ff; }
+.cal-weekdays, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal-weekdays span {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding: 0.4rem 0;
+}
+.cal-cell {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 64px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.cal-cell:hover { background: #eef2ff; }
+.cal-cell.empty { cursor: default; }
+.cal-cell.today { border-color: #3b5bfd; color: #2b3fd6; font-weight: 800; }
+.cal-cell.selected { background: #3b5bfd; color: #fff; }
+.cal-cell.selected .cal-dot { background: #fff; }
+.cal-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b5bfd;
+}
+.cal-legend { display: flex; gap: 1.25rem; margin-top: 0.9rem; font-size: 0.82rem; color: #64748b; }
+.cal-legend .cal-dot.inline { position: static; display: inline-block; transform: none; vertical-align: middle; margin-right: 4px; }
+.cal-today-sample {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 1.5px solid #3b5bfd;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* configurações */
+.config-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.config-form .c-input { width: 100% !important; }
+.btn-save.MuiButton-root {
+  margin-top: 0.8rem;
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-transform: none;
+  color: #fff;
+  background: linear-gradient(120deg, #3b5bfd, #6a5cff 60%, #38bdf8 135%);
+  box-shadow: 0 12px 24px rgba(59, 91, 253, 0.3);
+}
+.btn-save.MuiButton-root:hover { background: linear-gradient(120deg, #2f4fe8, #5b4bf2 60%, #2da8e8 135%); }
+
+@media (max-width: 640px) {
+  .extra-wrap { margin: 0.85rem; }
+}

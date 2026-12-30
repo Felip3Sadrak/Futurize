@@ -25,27 +25,22 @@ const Sidebar = ({ children }) => {
     const toggle = () => setIsOpen(!isOpen);
     const menuItem = [
         {
-            path: "/Projeto",
+            path: "/projeto",
             name: "Projeto",
             icon: <FolderIcon />
         },
-        // {
-        //     path:"/Kanban",
-        //     name:"Kanban",
-        //     icon:<ViewKanbanIcon/>
-        // },
         {
-            path: "/Calendario",
+            path: "/calendario",
             name: "Calendário",
             icon: <CalendarMonthIcon />
         },
         {
-            path: "/Dashboard",
+            path: "/dashboard",
             name: "Dashboard",
             icon: <DashboardIcon />
         },
         {
-            path: "/Configuracoes",
+            path: "/configuracoes",
             name: "Configurações",
             icon: <SettingsIcon />
         },
@@ -61,13 +56,13 @@ const Sidebar = ({ children }) => {
                 </div>
                 {
                     menuItem.map((item, index) => (
-                        <NavLink to={item.path} key={index} className="link-menu" activeClassName="active-menu">
+                        <NavLink to={item.path} key={index} className={({ isActive }) => `link-menu${isActive ? ' active-menu' : ''}`}>
                             <div className="icon-menu">{item.icon}</div>
                             <div style={{ display: isOpen ? "block" : "none" }} className="link_text-menu">{item.name}</div>
                         </NavLink>
                     ))
                 }
-                <NavLink className="link-menu logout" activeClassName="active-menu logout" onClick={handleLogout}>
+                <NavLink to="/" className="link-menu logout" onClick={handleLogout}>
                     <div className="icon-menu logout"><LogoutIcon /></div>
                     <div style={{ display: isOpen ? "block" : "none", marginLeft: 40, marginBottom: 6 }} className="link_text-menu logout">Sair</div>
                 </NavLink>
