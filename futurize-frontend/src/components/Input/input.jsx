@@ -27,6 +27,14 @@ export default function Input(props) {
           size={props.size}
           value={props.value}
           onChange={props.onChange}
+          onBlur={props.onBlur}
+          onKeyUp={props.onKeyUp}
+          autoFocus={props.autoFocus}
+          autoComplete={props.autoComplete}
+          inputMode={props.inputMode}
+          name={props.name}
+          placeholder={props.placeholder}
+          fullWidth
           error={error}
           helperText={helperText}
           style={props.style}

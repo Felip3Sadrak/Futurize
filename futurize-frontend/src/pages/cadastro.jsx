@@ -1,195 +1,187 @@
-import React, { useState } from 'react';
-import Input from '../components/Input/input';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import useAuth from '../hooks/useAuth';
-import Buttons from '../components/Buttons/Buttons';
-import '../../public/assets/css/cadastro-login.css';
-import { ToastError } from '../components/Alert/Toast';
-import { AlertSuccess } from '../components/Alert/Modal';
+import React, { useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import axios from 'axios';
+import Input from '../components/Input/input';
+import AuthShell from '../components/AuthShell/AuthShell';
+import '../../public/assets/css/cadastro-login.css';
+import { AlertSuccess } from '../components/Alert/Modal';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const PASSWORD_RULES = [
+  { label: 'Pelo menos 8 caracteres', test: (s) => s.length >= 8 },
+  { label: 'Uma letra maiúscula', test: (s) => /[A-Z]/.test(s) },
+  { label: 'Uma letra minúscula', test: (s) => /[a-z]/.test(s) },
+  { label: 'Um número ou símbolo', test: (s) => /[\d@#$%^&+=!_]/.test(s) },
+];
 
 export default function Cadastro() {
+  const navigate = useNavigate();
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
-  const [senhaConf, setSenhaConf] = useState('');
   const [senha, setSenha] = useState('');
-  const [error, setError] = useState('');
-  const [nomeError, setNomeError] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [senhaError, setSenhaError] = useState('');
-  const [senhaConfError, setSenhaConfError] = useState('');
+  const [senhaConf, setSenhaConf] = useState('');
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [capsOn, setCapsOn] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const mounted = useRef(true);
 
-  const navigate = useNavigate();
+  React.useEffect(() => () => { mounted.current = false; }, []);
 
-  const { signup } = useAuth();
+  const strength = useMemo(() => {
+    const ok = PASSWORD_RULES.filter((r) => r.test(senha)).length;
+    const label = !senha ? '' : ok <= 1 ? 'Fraca' : ok === 2 ? 'Média' : ok === 3 ? 'Boa' : 'Forte';
+    const color = ok <= 1 ? '#dc2626' : ok === 2 ? '#d97706' : ok === 3 ? '#2563eb' : '#16a34a';
+    return { ok, label, color, pct: (ok / PASSWORD_RULES.length) * 100 };
+  }, [senha]);
 
-  // Função para validar o formato do email
-  const isEmailValid = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+  const validate = () => {
+    const e = {};
+    if (!nome.trim()) e.nome = 'Informe seu nome';
+    if (!email.trim()) e.email = 'Informe seu e-mail';
+    else if (!EMAIL_RE.test(email)) e.email = 'Digite um e-mail válido';
+    if (!senha) e.senha = 'Crie uma senha';
+    else {
+      const failed = PASSWORD_RULES.find((r) => !r.test(senha));
+      if (failed) e.senha = `A senha precisa ter: ${failed.label.toLowerCase()}`;
+    }
+    if (!senhaConf) e.senhaConf = 'Confirme sua senha';
+    else if (senhaConf !== senha) e.senhaConf = 'As senhas não são iguais';
+    return e;
   };
 
-  // Função para verificar se o e-mail já existe (simulando no frontend)
-  const checkIfEmailExists = async (emailToCheck) => {
-    const usersStorage = JSON.parse(localStorage.getItem('users_bd')) || [];
+  const handleSubmit = async (ev) => {
+    ev.preventDefault();
+    setFormError('');
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length) return;
 
-    const hasUser = usersStorage.filter((user) => user.email === emailToCheck);
-
-    return !!hasUser.length;
-  };
-
-  //função para mostrar o alerta caso os campos não estejam preenchidos
-  function isFilled(error) {
-    ToastError({
-      text: error,
-      title: 'Erro!',
-    });
-  }
-
-  function isSuccess() {
-    AlertSuccess({
-      text: 'Usuário cadastrado com sucesso!',
-      title: 'Sucesso!',
-    });
-    navigate('/login');
-  }
-
-  // Função para validar a senha
-  const isSenhaValida = (senha) => {
-    // Pelo menos uma letra maiúscula
-    if (!/[A-Z]/.test(senha)) {
-      return false;
-    }
-    // Pelo menos uma letra minúscula
-    if (!/[a-z]/.test(senha)) {
-      return false;
-    }
-    // Pelo menos 8 caracteres
-    if (senha.length < 8) {
-      return false;
-    }
-    return true;
-  };
-  const handleSignup = async () => {
-    if (!email | !senhaConf | !senha | !nome) {
-      isFilled('Preencha todos os campos!');
-      return;
-    } else if (senha !== senhaConf) {
-      setSenhaError('As senhas não são iguais');
-      setSenhaConfError('As senhas não são iguais');
-      return;
-    } else if (!isEmailValid(email)) {
-      setEmailError('Email inválido');
-      return;
-    } else if (!isSenhaValida(senha)) {
-      setSenhaError('Tenha 1 caracter minúsculo, 1 maiúsculo e 8 digitos totais');
-      return;
-    }
-
-    // Crie um objeto com os dados a serem enviados para o backend
-    const userData = {
-      nome: nome,
-      email: email,
-      senha: senha,
-    };
-
+    setLoading(true);
     try {
-      // Faça a chamada Axios para o endpoint do backend
-      const response = await axios.post('/api/Usuario', userData);
-
-      if (response.data.error) {
-        setError(response.data.error);
+      await axios.post('/api/Usuario', { nome: nome.trim(), email: email.trim(), senha });
+      await AlertSuccess({
+        title: 'Sucesso!',
+        text: 'Usuário cadastrado com sucesso! Faça login para continuar.',
+      });
+      navigate('/login');
+    } catch (err) {
+      if (!mounted.current) return;
+      if (err?.response?.status === 409) {
+        setErrors((prev) => ({ ...prev, email: 'Este e-mail já está cadastrado' }));
+      } else if (err?.response?.data?.message) {
+        setFormError(err.response.data.message);
       } else {
-        isSuccess();
+        setFormError('Não foi possível concluir o cadastro. Tente novamente.');
       }
-    } catch (error) {
-      console.error(error);
-      setError('Ocorreu um erro durante o cadastro.');
-    }
-
-    // Verifica se o e-mail já existe
-    const emailExists = await checkIfEmailExists(email);
-
-    if (emailExists) {
-      setEmailError('Este e-mail já está cadastrado');
-      return;
-    }
-
-    try {
-      const res = await signup(nome, email, senha);
-
-      if (res && res.error) {
-        setError(res.error);
-      } else {
-        isSuccess();
-      }
-    } catch (error) {
-      console.error(error);
-      setError('Ocorreu um erro durante o cadastro.');
+    } finally {
+      if (mounted.current) setLoading(false);
     }
   };
+
+  const clear = (field) => setErrors((prev) => ({ ...prev, [field]: '' }));
 
   return (
-    <>
-      <div className="container-lc">
-        <h1 className="titulo">CADASTRAR</h1>
-        <h2 className="subtitulo">Crie sua conta</h2>
-        <div className="inputs">
-          <Input
-            id="nome"
-            type="text"
-            label="Digite seu Nome"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-          />
-          <Input
-            id="email"
-            type="text"
-            label="Digite seu E-mail"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setEmailError('');
-            }}
-            helperText={emailError}
-            error={Boolean(emailError)}
-          />
-          <Input
-            id="senha"
-            type="password"
-            inputVariant="outlined"
-            label="Digite sua Senha"
-            value={senha}
-            onChange={(e) => {
-              setSenha(e.target.value);
-              setSenhaError('');
-            }}
-            helperText={senhaError}
-            error={Boolean(senhaError)}
-          />
+    <AuthShell
+      title="Crie sua conta 🚀"
+      subtitle="Leva menos de um minuto para começar."
+      footer={
+        <>
+          Já tem uma conta? <Link className="link" to="/login">Entre aqui!</Link>
+        </>
+      }
+    >
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        <Input
+          id="nome"
+          type="text"
+          label="Nome completo"
+          value={nome}
+          autoFocus
+          autoComplete="name"
+          onChange={(e) => { setNome(e.target.value); clear('nome'); }}
+          onBlur={() => !nome.trim() && setErrors((p) => ({ ...p, nome: 'Informe seu nome' }))}
+          error={Boolean(errors.nome)}
+          helperText={errors.nome}
+        />
+        <Input
+          id="email"
+          type="text"
+          label="E-mail"
+          value={email}
+          autoComplete="email"
+          inputMode="email"
+          onChange={(e) => { setEmail(e.target.value); clear('email'); }}
+          onBlur={() => email && !EMAIL_RE.test(email) && setErrors((p) => ({ ...p, email: 'Digite um e-mail válido' }))}
+          error={Boolean(errors.email)}
+          helperText={errors.email}
+        />
+        <Input
+          id="senha"
+          type="password"
+          inputVariant="outlined"
+          label="Senha"
+          value={senha}
+          autoComplete="new-password"
+          onChange={(e) => { setSenha(e.target.value); clear('senha'); }}
+          onKeyUp={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
+          error={Boolean(errors.senha)}
+          helperText={errors.senha}
+        />
 
-          <Input
-            id="senhaConf"
-            type="password"
-            inputVariant="outlined"
-            label="Confirme sua Senha"
-            value={senhaConf}
-            onChange={(e) => {
-              setSenhaConf(e.target.value);
-              setSenhaConfError('');
-            }}
-            helperText={senhaConfError}
-            error={Boolean(senhaConfError)}
-          />
-          <div className="conta">
-            <h3 className="info">Já tem uma conta?</h3>
-            <NavLink className="link" to="/login">
-              &nbsp;Entre aqui!
-            </NavLink>
+        {senha && (
+          <div className="strength-box" aria-live="polite">
+            <div className="strength-track">
+              <span style={{ width: `${strength.pct}%`, background: strength.color }} />
+            </div>
+            <small style={{ color: strength.color }}>Força da senha: {strength.label}</small>
+            <ul className="rules-list">
+              {PASSWORD_RULES.map((r) => {
+                const ok = r.test(senha);
+                return (
+                  <li key={r.label} className={ok ? 'ok' : ''}>
+                    {ok ? <CheckCircleIcon fontSize="small" /> : <RadioButtonUncheckedIcon fontSize="small" />}
+                    {r.label}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </div>
-        <Buttons onClick={handleSignup}>Cadastrar</Buttons>
-      </div>
-    </>
+        )}
+
+        <Input
+          id="senhaConf"
+          type="password"
+          inputVariant="outlined"
+          label="Confirmar senha"
+          value={senhaConf}
+          autoComplete="new-password"
+          onChange={(e) => { setSenhaConf(e.target.value); clear('senhaConf'); }}
+          onBlur={() => senhaConf && senhaConf !== senha && setErrors((p) => ({ ...p, senhaConf: 'As senhas não são iguais' }))}
+          error={Boolean(errors.senhaConf)}
+          helperText={errors.senhaConf}
+        />
+        {capsOn && <p className="auth-hint warning">⚠ Caps Lock ativado</p>}
+        {formError && <div className="auth-alert" role="alert">{formError}</div>}
+
+        <Button
+          type="submit"
+          variant="contained"
+          className="btn-auth"
+          disabled={loading}
+          startIcon={loading ? <CircularProgress size={18} color="inherit" /> : null}
+        >
+          {loading ? 'Cadastrando…' : 'Criar conta'}
+        </Button>
+        <p className="auth-terms">
+          Ao cadastrar, você concorda com o uso dos seus dados apenas para acesso à plataforma.
+        </p>
+      </form>
+    </AuthShell>
   );
 }

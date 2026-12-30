@@ -1,79 +1,101 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 import useAuth from '../hooks/useAuth';
 import Input from '../components/Input/input';
-import Buttons from '../components/Buttons/Buttons';
+import AuthShell from '../components/AuthShell/AuthShell';
 import '../../public/assets/css/cadastro-login.css';
-import { ToastError } from '../components/Alert/Toast';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
   const { signIn } = useAuth();
-  const navigate = useNavigate();
-
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [error, setError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [senhaError, setSenhaError] = useState('');
+  const [formError, setFormError] = useState('');
+  const [capsOn, setCapsOn] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const mounted = useRef(true);
 
-  // Função para validar o formato do email
-  const isEmailValid = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+  const validateEmail = (v) => {
+    if (!v.trim()) return 'Informe seu e-mail';
+    if (!EMAIL_RE.test(v)) return 'Digite um e-mail válido';
+    return '';
   };
 
-  //função para mostrar o alerta caso os campos não estejam preenchidos
-  function isErrors(error) {
-    ToastError({
-      text: error,
-      title: 'Erro!',
-    });
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const eErr = validateEmail(email);
+    const sErr = senha ? '' : 'Informe sua senha';
+    setEmailError(eErr);
+    setSenhaError(sErr);
+    setFormError('');
+    if (eErr || sErr) return;
 
-  const handleLogin = () => {
-    if (!email | !senha) {
-      setError('Preencha todos os campos');
-      return;
+    setLoading(true);
+    try {
+      await signIn(email.trim(), senha);
+    } finally {
+      if (mounted.current) setLoading(false);
     }
-
-    if (!isEmailValid(email)) {
-      setError('Email inválido');
-      return;
-    }
-
-    signIn(email, senha);
   };
+
+  React.useEffect(() => () => { mounted.current = false; }, []);
 
   return (
-    <>
-      <div className="container-lc">
-        <h1 className="titulo">ENTRAR</h1>
-        <h2 className="subtitulo">Entre em sua conta</h2>
-        <div className="inputs">
-          <Input
-            id="email"
-            type="text"
-            value={email}
-            label="E-mail"
-            onChange={(e) => [setEmail(e.target.value), setEmailError('')]}
-          />
-          <Input
-            id="senha"
-            type="password"
-            label="Senha"
-            value={senha}
-            onChange={(e) => [setSenha(e.target.value), setSenhaError('')]}
-          />
-          {error}
-          <div className="conta">
-            <h3 className="info">Não possui uma conta?</h3>
-            <Link className="link" to="/cadastro">
-              &nbsp;Cadastrar-se
-            </Link>
-          </div>
-        </div>
-        <Buttons onClick={handleLogin}>Entrar</Buttons>
-      </div>
-    </>
+    <AuthShell
+      title="Que bom te ver de volta 👋"
+      subtitle="Entre na sua conta para continuar seus projetos."
+      footer={
+        <>
+          Não possui uma conta? <Link className="link" to="/cadastro">Cadastre-se</Link>
+        </>
+      }
+    >
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        <Input
+          id="email"
+          type="text"
+          label="E-mail"
+          value={email}
+          autoFocus
+          autoComplete="email"
+          inputMode="email"
+          onChange={(e) => { setEmail(e.target.value); setEmailError(''); }}
+          onBlur={() => setEmailError(validateEmail(email))}
+          error={Boolean(emailError)}
+          helperText={emailError}
+        />
+        <Input
+          id="senha"
+          type="password"
+          inputVariant="outlined"
+          label="Senha"
+          value={senha}
+          autoComplete="current-password"
+          onChange={(e) => { setSenha(e.target.value); setSenhaError(''); }}
+          onBlur={() => !senha && setSenhaError('Informe sua senha')}
+          onKeyUp={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
+          error={Boolean(senhaError)}
+          helperText={senhaError}
+        />
+        {capsOn && <p className="auth-hint warning">⚠ Caps Lock ativado</p>}
+        {formError && (
+          <div className="auth-alert" role="alert">{formError}</div>
+        )}
+        <Button
+          type="submit"
+          variant="contained"
+          className="btn-auth"
+          disabled={loading}
+          startIcon={loading ? <CircularProgress size={18} color="inherit" /> : null}
+        >
+          {loading ? 'Entrando…' : 'Entrar'}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }
