@@ -99,7 +99,20 @@ export function Privacidade() {
         (art. 14); se identificar tal caso, entre em contato para remoção.
       </p>
 
-      <h2>8. Alterações</h2>
+      <h2>8. Cookies e armazenamento local</h2>
+      <p>
+        Não utilizamos cookies de rastreamento, publicidade ou analytics. Guardamos
+        no seu navegador apenas: (a) sua sessão de login — essencial para acesso e
+        segurança; e (b) com o seu consentimento, preferências como tema claro/escuro
+        e estado do menu (nossos “cookies” de preferência são, tecnicamente, itens de
+        armazenamento local equivalentes). Ao abrir a plataforma, apresentamos um
+        aviso para você aceitar tudo, limitar-se ao essencial ou personalizar; você
+        pode revisar a escolha a qualquer momento em Configurações → Privacidade e
+        cookies. Recusar as preferências apenas impede salvar tema/menu — o serviço
+        continua funcionando.
+      </p>
+
+      <h2>9. Alterações</h2>
       <p>
         Podemos atualizar esta Política; a versão vigente estará sempre nesta página,
         com a data de atualização no topo.

@@ -1,0 +1,83 @@
+.cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 1200;
+  width: min(700px, calc(100vw - 24px));
+  background: var(--fz-surface);
+  color: var(--fz-ink);
+  border: 1px solid var(--fz-border);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+  padding: 1.15rem 1.25rem 1rem;
+  animation: cookie-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cookie-in {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cookie-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+.cookie-head h2 { font-size: 1.05rem; font-weight: 800; }
+.cookie-icon {
+  display: inline-flex;
+  padding: 0.45rem;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #3b5bfd, #7c3aed);
+}
+.cookie-icon svg { width: 20px; height: 20px; }
+
+.cookie-banner p { color: var(--fz-muted); font-size: 0.9rem; line-height: 1.6; }
+.cookie-banner p a { color: #3b5bfd; font-weight: 600; text-decoration: none; }
+.cookie-banner p a:hover { text-decoration: underline; }
+
+.cookie-categories {
+  margin-top: 0.9rem;
+  border: 1px solid var(--fz-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.cookie-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+.cookie-cat + .cookie-cat { border-top: 1px solid var(--fz-border); }
+.cookie-cat span { display: flex; flex-direction: column; gap: 0.1rem; }
+.cookie-cat strong { font-size: 0.92rem; }
+.cookie-cat small { color: var(--fz-muted); font-size: 0.8rem; line-height: 1.4; }
+
+.cookie-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.cookie-btn.MuiButton-root {
+  border-radius: 999px;
+  text-transform: none;
+  font-weight: 700;
+  padding: 0.55rem 1.2rem;
+}
+.cookie-btn.primary.MuiButton-root {
+  color: #fff;
+  background: linear-gradient(120deg, #3b5bfd, #6a5cff 60%, #38bdf8 135%);
+  box-shadow: 0 10px 20px rgba(59, 91, 253, 0.3);
+}
+
+@media (max-width: 600px) {
+  .cookie-banner { bottom: 10px; padding: 1rem; }
+  .cookie-actions { flex-direction: column-reverse; }
+  .cookie-btn.MuiButton-root { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner { animation: none; }
+}

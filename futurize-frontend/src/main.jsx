@@ -5,6 +5,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import './index.css';
 import AppRoutes from './routes/AppRoutes.jsx';
 import { ThemeModeProvider, useThemeMode } from './context/theme.jsx';
+import CookieBanner from './components/CookieBanner/CookieBanner.jsx';
 
 function ThemedApp() {
   const { resolved } = useThemeMode();
@@ -50,6 +51,7 @@ function ThemedApp() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <AppRoutes />
+      <CookieBanner />
     </ThemeProvider>
   );
 }

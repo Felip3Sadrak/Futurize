@@ -11,6 +11,7 @@ import useAuth from '../../hooks/useAuth';
 import { useNavigate, NavLink, useLocation } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { preferencesAllowed } from '../../utils/consent';
 
 const EXPANDED_KEY = 'fz-sidebar-expanded';
 
@@ -19,12 +20,14 @@ const Sidebar = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [expanded, setExpanded] = useState(() => localStorage.getItem(EXPANDED_KEY) !== '0');
+  const [expanded, setExpanded] = useState(
+    () => !preferencesAllowed() || localStorage.getItem(EXPANDED_KEY) !== '0'
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem(EXPANDED_KEY, expanded ? '1' : '0');
+    if (preferencesAllowed()) localStorage.setItem(EXPANDED_KEY, expanded ? '1' : '0');
   }, [expanded]);
 
   useEffect(() => {

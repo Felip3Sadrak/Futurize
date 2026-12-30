@@ -412,6 +412,14 @@ function SiteInicial() {
           <a href="/privacidade">Política de Privacidade</a>
           <span>·</span>
           <a href="/termos">Termos de Uso</a>
+          <span>·</span>
+          <button
+            type="button"
+            className="lp-cookie-link"
+            onClick={() => window.dispatchEvent(new CustomEvent('fz:open-cookies'))}
+          >
+            Cookies
+          </button>
         </p>
         <small>© {new Date().getFullYear()} Futurize</small>
       </footer>

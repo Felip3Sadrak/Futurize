@@ -562,6 +562,16 @@
 .lp-footer-links { display: flex; gap: 0.6rem; align-items: center; }
 .lp-footer-links a { color: #3b5bfd; font-weight: 600; text-decoration: none; }
 .lp-footer-links a:hover { text-decoration: underline; }
+.lp-cookie-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #3b5bfd;
+  cursor: pointer;
+}
+.lp-cookie-link:hover { text-decoration: underline; }
 .lp-footer small { color: #94a3b8; }
 
 /* ---------- responsivo ---------- */

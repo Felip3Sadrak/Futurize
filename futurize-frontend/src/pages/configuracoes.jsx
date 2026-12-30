@@ -20,6 +20,7 @@ import Input from '../components/Input/input';
 import useAuth from '../hooks/useAuth';
 import { useThemeMode } from '../context/theme.jsx';
 import { ToastSuccess, ToastError } from '../components/Alert/Toast';
+import { openCookieSettings } from '../utils/consent';
 import './configuracoes.css';
 
 const THEME_OPTIONS = [
@@ -221,6 +222,37 @@ export default function Configuracoes() {
             <p className="cfg-hint">
               O backup inclui seu perfil, projetos, alocações e atividades em formato JSON.
             </p>
+          </section>
+
+          {/* Privacidade e cookies */}
+          <section className="extra-card">
+            <h2>Privacidade e cookies</h2>
+            <p className="cfg-hint">
+              Não usamos cookies de rastreamento ou publicidade. Apenas mantemos sua
+              sessão (essencial) e, com sua permissão, preferências como tema e menu
+              neste navegador. Leia a{' '}
+              <a href="/privacidade" target="_blank" rel="noreferrer">Política de Privacidade</a>{' '}
+              e revise suas escolhas quando quiser.
+            </p>
+            <div className="cfg-actions">
+              <Button variant="outlined" className="cfg-btn" onClick={openCookieSettings}>
+                Gerenciar cookies
+              </Button>
+              <Button
+                variant="outlined"
+                className="cfg-btn"
+                onClick={() => window.open('/privacidade', '_blank', 'noreferrer')}
+              >
+                Política de Privacidade
+              </Button>
+              <Button
+                variant="outlined"
+                className="cfg-btn"
+                onClick={() => window.open('/termos', '_blank', 'noreferrer')}
+              >
+                Termos de Uso
+              </Button>
+            </div>
           </section>
 
           {/* Zona de perigo */}
