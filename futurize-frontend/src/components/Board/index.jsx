@@ -119,8 +119,6 @@ export default function Board() {
   }, []);
 
   function onDragEnd(event) {
-    console.log(event);
-
     const draggedTaskIdx = tasks.findIndex((task) => task.id == event.draggableId);
 
     if (draggedTaskIdx === -1) return;

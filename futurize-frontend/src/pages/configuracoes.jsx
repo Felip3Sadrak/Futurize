@@ -86,7 +86,7 @@ export default function Configuracoes() {
         id: Number(userId),
         nome: nome.trim(),
         email: email.trim(),
-        senha: novaSenha || senhaAtualRef.current,
+        ...(novaSenha ? { senha: novaSenha } : {}),
       });
       ToastSuccess({ text: 'Perfil atualizado com sucesso!', title: 'Sucesso!' });
       setNovaSenha('');

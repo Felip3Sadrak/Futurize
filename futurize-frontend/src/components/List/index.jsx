@@ -137,7 +137,6 @@ export default function List({ data, index: listIndex, tasks, allocatedUsers }) 
     };
 
     try {
-      console.log('atividade', activityData);
       const response = await axios.post(
         `/api/Atividade`,
         activityData

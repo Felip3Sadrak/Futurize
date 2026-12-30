@@ -153,6 +153,12 @@
 }
 .auth-footer .link:hover { text-decoration: underline; }
 
+.auth-aceite { margin-top: 0.35rem; }
+.auth-aceite .MuiFormControlLabel-label { font-size: 0.88rem; color: var(--fz-muted); }
+.auth-aceite a { color: #3b5bfd; font-weight: 600; text-decoration: none; }
+.auth-aceite a:hover { text-decoration: underline; }
+.auth-field-error { color: #b91c1c; font-size: 0.82rem; font-weight: 600; }
+
 .auth-terms {
   margin-top: 0.85rem;
   font-size: 0.78rem;

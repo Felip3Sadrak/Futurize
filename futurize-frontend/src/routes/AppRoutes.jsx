@@ -10,6 +10,7 @@ import App from '../Teste';
 import { AuthProvider } from '../context/auth';
 import { Dashboard, Calendario } from '../pages/extras';
 import Configuracoes from '../pages/configuracoes';
+import { Privacidade, Termos } from '../pages/legal';
 
 const PrivateRoute = ({ children }) => {
   const { signed } = useAuth();
@@ -25,6 +26,8 @@ export default function AppRoutes() {
           <Route path="/" element={<SiteInicial />} />
           <Route path="/cadastro" element={<Cadastro />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/privacidade" element={<Privacidade />} />
+          <Route path="/termos" element={<Termos />} />
           <Route path="/app" element={<App />} />
           <Route
             path="/projeto"

@@ -408,6 +408,11 @@ function SiteInicial() {
       <footer className="lp-footer">
         <img src={logo} alt="Futurize" />
         <p>Gestão de projetos acadêmicos com Kanban — feito para equipes que entregam.</p>
+        <p className="lp-footer-links">
+          <a href="/privacidade">Política de Privacidade</a>
+          <span>·</span>
+          <a href="/termos">Termos de Uso</a>
+        </p>
         <small>© {new Date().getFullYear()} Futurize</small>
       </footer>
     </div>

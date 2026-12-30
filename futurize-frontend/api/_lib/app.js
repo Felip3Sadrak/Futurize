@@ -5,6 +5,7 @@
 // usa armazenamento em memória (apenas para desenvolvimento local/demo).
 
 import pg from 'pg';
+import crypto from 'node:crypto';
 
 const CONNECTION_STRING =
   process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_PRISMA_URL || '';
@@ -27,8 +28,12 @@ CREATE TABLE IF NOT EXISTS usuario (
   nome TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   senha TEXT NOT NULL,
+  aceite_versao TEXT,
+  aceite_em TEXT,
   ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
+ALTER TABLE usuario ADD COLUMN IF NOT EXISTS aceite_versao TEXT;
+ALTER TABLE usuario ADD COLUMN IF NOT EXISTS aceite_em TEXT;
 CREATE TABLE IF NOT EXISTS projeto (
   id SERIAL PRIMARY KEY,
   titulo TEXT NOT NULL,
@@ -113,7 +118,71 @@ const refId = (...candidates) => {
   return null;
 };
 const pubUsuario = (u) =>
-  u ? { id: u.id, nome: u.nome, email: u.email, senha: u.senha } : null;
+  u ? { id: u.id, nome: u.nome, email: u.email } : null;
+
+// ---------- senhas (hash scrypt) e tokens de sessão (HMAC) ----------
+const SCRYPT_PREFIX = 'scrypt$';
+function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(String(pw), salt, 64);
+  return `${SCRYPT_PREFIX}${salt.toString('hex')}$${hash.toString('hex')}`;
+}
+function isHashed(stored) {
+  return typeof stored === 'string' && stored.startsWith(SCRYPT_PREFIX);
+}
+function verifyPassword(pw, stored) {
+  if (!isHashed(stored)) return String(pw) === String(stored); // legado (texto puro)
+  const [, saltHex, hashHex] = stored.split('$');
+  const expected = Buffer.from(hashHex, 'hex');
+  const actual = crypto.scryptSync(String(pw), Buffer.from(saltHex, 'hex'), expected.length);
+  return crypto.timingSafeEqual(actual, expected);
+}
+function validatePassword(pw) {
+  if (!pw || pw.length < 8) return 'A senha precisa ter pelo menos 8 caracteres';
+  if (!/[A-Z]/.test(pw)) return 'A senha precisa ter uma letra maiúscula';
+  if (!/[a-z]/.test(pw)) return 'A senha precisa ter uma letra minúscula';
+  if (!/[\d@#$%^&+=!_]/.test(pw)) return 'A senha precisa ter um número ou símbolo';
+  return null;
+}
+const tokenSecret = () =>
+  process.env.AUTH_SECRET ||
+  (CONNECTION_STRING
+    ? crypto.createHash('sha256').update(CONNECTION_STRING).digest('hex')
+    : 'futurize-dev-secret-change-in-production');
+const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+function signToken(uid) {
+  const payload = Buffer.from(JSON.stringify({ uid, exp: Date.now() + TOKEN_TTL_MS })).toString('base64url');
+  const sig = crypto.createHmac('sha256', tokenSecret()).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+function verifyToken(token) {
+  try {
+    const [payload, sig] = String(token || '').split('.');
+    if (!payload || !sig) return null;
+    const expected = crypto.createHmac('sha256', tokenSecret()).update(payload).digest('base64url');
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!data.exp || Date.now() > data.exp) return null;
+    return toInt(data.uid);
+  } catch {
+    return null;
+  }
+}
+// Rate-limit de login (best-effort por instância serverless)
+const loginAttempts = new Map();
+function loginBlocked(key) {
+  const rec = loginAttempts.get(key);
+  if (!rec) return false;
+  rec.hits = rec.hits.filter((t) => Date.now() - t < 15 * 60 * 1000);
+  return rec.hits.length >= 5;
+}
+function loginFailed(key) {
+  const rec = loginAttempts.get(key) || { hits: [] };
+  rec.hits.push(Date.now());
+  loginAttempts.set(key, rec);
+}
 const pubProjeto = (p) =>
   p
     ? {
@@ -128,7 +197,7 @@ const pubProjeto = (p) =>
 
 // ---------- repositórios (PostgreSQL) ----------
 const PROJETO_JSON = `json_build_object('id',p.id,'titulo',p.titulo,'inicio',p.inicio,'encerramento',p.encerramento,'estado',p.estado,'gestor',p.gestor)`;
-const USUARIO_JSON = `json_build_object('id',u.id,'nome',u.nome,'email',u.email,'senha',u.senha)`;
+const USUARIO_JSON = `json_build_object('id',u.id,'nome',u.nome,'email',u.email)`;
 
 async function pgQuery(sql, params) {
   await init();
@@ -148,23 +217,27 @@ const repoPg = {
     const { rows } = await pgQuery('SELECT * FROM usuario WHERE email=$1', [email]);
     return rows[0] || null;
   },
-  async createUsuario({ nome, email, senha }) {
+  async createUsuario({ nome, email, senha, aceiteVersao, aceiteEm }) {
     const { rows } = await pgQuery(
-      'INSERT INTO usuario (nome,email,senha) VALUES ($1,$2,$3) RETURNING *',
-      [nome, email, senha]
+      'INSERT INTO usuario (nome,email,senha,aceite_versao,aceite_em) VALUES ($1,$2,$3,$4,$5) RETURNING *',
+      [nome, email, hashPassword(senha), aceiteVersao || null, aceiteEm || null]
     );
     return pubUsuario(rows[0]);
   },
   async updateUsuario(id, d) {
-    const cur = await repoPg.getUsuario(id);
+    const { rows: curRows } = await pgQuery('SELECT * FROM usuario WHERE id=$1', [id]);
+    const cur = curRows[0];
     if (!cur) return null;
+    const nextSenha =
+      d.senha == null ? cur.senha : isHashed(d.senha) ? d.senha : hashPassword(d.senha);
     const { rows } = await pgQuery(
       'UPDATE usuario SET nome=$1,email=$2,senha=$3 WHERE id=$4 RETURNING *',
-      [d.nome ?? cur.nome, d.email ?? cur.email, d.senha ?? cur.senha, id]
+      [d.nome ?? cur.nome, d.email ?? cur.email, nextSenha, id]
     );
     return pubUsuario(rows[0]);
   },
   async deleteUsuario(id) {
+    await pgQuery('UPDATE projeto SET gestor=NULL WHERE gestor=$1', [id]);
     await pgQuery('DELETE FROM usuario WHERE id=$1', [id]);
   },
   async listProjetosByGestor(gestor) {
@@ -308,8 +381,8 @@ const repoMem = {
   async listUsuarios() { return mem.usuarios.map(pubUsuario); },
   async getUsuario(id) { const u = findUsuario(id); return u ? pubUsuario(u) : null; },
   async getUsuarioByEmail(email) { return mem.usuarios.find((u) => u.email === email) || null; },
-  async createUsuario({ nome, email, senha }) {
-    const u = { id: mem.seq.usuario++, nome, email, senha, ativo: true };
+  async createUsuario({ nome, email, senha, aceiteVersao, aceiteEm }) {
+    const u = { id: mem.seq.usuario++, nome, email, senha: hashPassword(senha), aceiteVersao: aceiteVersao || null, aceiteEm: aceiteEm || null, ativo: true };
     mem.usuarios.push(u);
     return pubUsuario(u);
   },
@@ -318,10 +391,13 @@ const repoMem = {
     if (!u) return null;
     if (d.nome != null) u.nome = d.nome;
     if (d.email != null) u.email = d.email;
-    if (d.senha != null) u.senha = d.senha;
+    if (d.senha != null) u.senha = isHashed(d.senha) ? d.senha : hashPassword(d.senha);
     return pubUsuario(u);
   },
-  async deleteUsuario(id) { mem.usuarios = mem.usuarios.filter((u) => u.id !== toInt(id)); },
+  async deleteUsuario(id) {
+    mem.projetos.forEach((p) => { if (p.gestor === toInt(id)) p.gestor = null; });
+    mem.usuarios = mem.usuarios.filter((u) => u.id !== toInt(id));
+  },
   async listProjetosByGestor(gestor) { return mem.projetos.filter((p) => p.gestor === toInt(gestor)).map(pubProjeto); },
   async getProjeto(id) { const p = findProjeto(id); return p ? pubProjeto(p) : null; },
   async createProjeto(d) {
@@ -406,54 +482,133 @@ class HttpError extends Error {
 }
 const required = (cond, msg) => { if (!cond) throw new HttpError(400, { message: msg }); };
 
-async function route(method, seg, body) {
+async function route(method, seg, body, req) {
   const R = repo();
   const [resource, a, b] = seg;
+  const forbidden = () => { throw new HttpError(403, { message: 'Acesso negado' }); };
 
   if (!resource || resource === 'health') {
     return { status: 200, body: { ok: true, service: 'futurize-api', db: dbMode() } };
   }
 
+  // ---- rotas públicas: cadastro e login ----
+  if (resource === 'Usuario' && method === 'POST' && a === 'login') {
+    const ip = req?.headers?.['x-forwarded-for'] || 'unknown';
+    const key = `${String(body.email || '').toLowerCase()}|${ip}`;
+    if (loginBlocked(key)) {
+      throw new HttpError(429, { message: 'Muitas tentativas. Aguarde alguns minutos e tente novamente.' });
+    }
+    const user = body.email ? await R.getUsuarioByEmail(body.email) : null;
+    if (!user || !verifyPassword(body.senha ?? '', user.senha)) {
+      loginFailed(key);
+      throw new HttpError(401, { message: 'E-mail ou senha incorretos' });
+    }
+    loginAttempts.delete(key);
+    if (!isHashed(user.senha)) await R.updateUsuario(user.id, { senha: body.senha }); // migra legado
+    return { status: 200, body: { token: signToken(user.id), user: pubUsuario(user) } };
+  }
+
+  if (resource === 'Usuario' && method === 'POST' && !a) {
+    required(body.nome && body.email && body.senha, 'nome, email e senha são obrigatórios');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+      throw new HttpError(400, { message: 'Digite um e-mail válido' });
+    }
+    const pwError = validatePassword(body.senha);
+    if (pwError) throw new HttpError(400, { message: pwError });
+    if (body.aceite !== true) {
+      throw new HttpError(400, { message: 'É necessário aceitar a Política de Privacidade e os Termos de Uso' });
+    }
+    const dup = await R.getUsuarioByEmail(body.email);
+    if (dup) throw new HttpError(409, { message: 'Este e-mail já está cadastrado' });
+    const created = await R.createUsuario({
+      nome: body.nome,
+      email: body.email,
+      senha: body.senha,
+      aceiteVersao: '1.0',
+      aceiteEm: new Date().toISOString(),
+    });
+    return { status: 201, body: { token: signToken(created.id), user: created } };
+  }
+
+  // ---- todas as demais rotas exigem autenticação ----
+  const authHeader = req?.headers?.authorization || req?.headers?.Authorization || '';
+  const uid = verifyToken(String(authHeader).replace(/^Bearer\s+/i, ''));
+  if (uid == null) throw new HttpError(401, { message: 'Não autorizado. Faça login novamente.' });
+  if (!(await R.getUsuario(uid))) {
+    throw new HttpError(401, { message: 'Sessão inválida. Faça login novamente.' });
+  }
+
+  const isGestor = async (projetoId) => {
+    const p = await R.getProjeto(projetoId);
+    return !!p && p.gestor === uid;
+  };
+  const canAccessProject = async (projetoId) => {
+    if (await isGestor(projetoId)) return true;
+    const al = await R.listAlocacoesByProjeto(projetoId);
+    return al.some((x) => x.usuario?.id === uid);
+  };
+
   if (resource === 'Usuario') {
-    if (method === 'POST' && a === 'login') {
-      const user = await R.getUsuarioByEmail(body.email);
-      if (!user) throw new HttpError(401, 'Usuário não cadastrado');
-      if (user.senha !== body.senha) throw new HttpError(401, 'E-mail ou senha incorretos');
-      return { status: 200, body: user.id };
-    }
     if (method === 'GET' && !a) return { status: 200, body: await R.listUsuarios() };
-    if (method === 'POST') {
-      required(body.nome && body.email && body.senha, 'nome, email e senha são obrigatórios');
-      const dup = await R.getUsuarioByEmail(body.email);
-      if (dup) throw new HttpError(409, { message: 'Este e-mail já está cadastrado' });
-      return { status: 200, body: await R.createUsuario(body) };
-    }
     if (method === 'PUT') {
+      if (toInt(body.id) !== uid) forbidden();
+      if (body.senha != null) {
+        const pwError = validatePassword(body.senha);
+        if (pwError) throw new HttpError(400, { message: pwError });
+      }
       return { status: 200, body: await R.updateUsuario(body.id, body) };
     }
-    if (method === 'DELETE' && a) { await R.deleteUsuario(a); return { status: 200, body: { ok: true } }; }
+    if (method === 'DELETE' && a) {
+      if (toInt(a) !== uid) forbidden();
+      await R.deleteUsuario(a);
+      return { status: 200, body: { ok: true } };
+    }
   }
 
   if (resource === 'Projeto') {
     if (method === 'POST') {
       required(body.titulo, 'titulo é obrigatório');
-      return { status: 200, body: await R.createProjeto(body) };
+      const gestor = refId(body.gestor) ?? uid;
+      if (gestor !== uid) forbidden();
+      return { status: 200, body: await R.createProjeto({ ...body, gestor: uid }) };
     }
     if (method === 'GET' && a === 'porUsuario') {
+      if (toInt(b) !== uid) forbidden();
       return { status: 200, body: await R.listProjetosByGestor(b) };
     }
-    if (method === 'PUT' && a) { return { status: 200, body: await R.updateProjeto(a, body) }; }
-    if (method === 'DELETE' && a) { await R.deleteProjeto(a); return { status: 200, body: { ok: true } }; }
+    if (method === 'PUT' && a) {
+      if (!(await isGestor(a))) forbidden();
+      return { status: 200, body: await R.updateProjeto(a, body) };
+    }
+    if (method === 'DELETE' && a) {
+      if (!(await isGestor(a))) forbidden();
+      await R.deleteProjeto(a);
+      return { status: 200, body: { ok: true } };
+    }
   }
 
   if (resource === 'Atividade') {
     if (method === 'POST') {
       required(body.titulo, 'titulo é obrigatório');
+      const pid = refId(body.projeto, body.projetoId, body.id_projeto);
+      if (pid == null || !(await canAccessProject(pid))) forbidden();
       return { status: 200, body: await R.createAtividade(body) };
     }
-    if (method === 'GET' && a) return { status: 200, body: await R.listAtividadesByProjeto(a) };
-    if (method === 'PUT' && a) { return { status: 200, body: await R.updateAtividade(a, body) }; }
-    if (method === 'DELETE' && a) { await R.deleteAtividade(a); return { status: 200, body: { ok: true } }; }
+    if (method === 'GET' && a) {
+      if (!(await canAccessProject(a))) forbidden();
+      return { status: 200, body: await R.listAtividadesByProjeto(a) };
+    }
+    if (method === 'PUT' && a) {
+      const act = await R.getAtividade(a);
+      if (!act || !(await canAccessProject(act.projeto?.id))) forbidden();
+      return { status: 200, body: await R.updateAtividade(a, body) };
+    }
+    if (method === 'DELETE' && a) {
+      const act = await R.getAtividade(a);
+      if (!act || !(await canAccessProject(act.projeto?.id))) forbidden();
+      await R.deleteAtividade(a);
+      return { status: 200, body: { ok: true } };
+    }
   }
 
   if (resource === 'Alocacao_projeto') {
@@ -461,6 +616,7 @@ async function route(method, seg, body) {
       const projetoId = refId(body.projeto, body.projetoId, body.id_projeto);
       const usuarioId = refId(body.usuario, body.usuarioId, body.id_usuario);
       required(projetoId != null && usuarioId != null, 'projeto e usuario são obrigatórios');
+      if (!(await isGestor(projetoId))) forbidden();
       const existing = (await R.listAlocacoesByProjeto(projetoId)).find((al) => al.usuario?.id === usuarioId);
       if (existing) {
         return { status: 409, body: { message: `Já existe uma alocação com o mesmo projeto (${projetoId}) e usuário (${usuarioId}).` } };
@@ -468,10 +624,18 @@ async function route(method, seg, body) {
       return { status: 201, body: await R.createAlocacaoProjeto(projetoId, usuarioId) };
     }
     if (method === 'GET' && a === 'porUser') {
+      if (toInt(b) !== uid) forbidden();
       return { status: 200, body: await R.listAlocacoesByUsuario(b) };
     }
-    if (method === 'GET' && a) return { status: 200, body: await R.listAlocacoesByProjeto(a) };
-    if (method === 'DELETE' && a && b) { await R.deleteAlocacaoProjeto(a, b); return { status: 200, body: { ok: true } }; }
+    if (method === 'GET' && a) {
+      if (!(await canAccessProject(a))) forbidden();
+      return { status: 200, body: await R.listAlocacoesByProjeto(a) };
+    }
+    if (method === 'DELETE' && a && b) {
+      if (!(await isGestor(a)) && toInt(b) !== uid) forbidden();
+      await R.deleteAlocacaoProjeto(a, b);
+      return { status: 200, body: { ok: true } };
+    }
     if (method === 'PUT') return { status: 200, body: { ok: true } };
   }
 
@@ -504,14 +668,27 @@ function segmentsFrom(req) {
   return url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
 }
 
+function allowedOrigin(req) {
+  const origin = req?.headers?.origin;
+  if (!origin) return null;
+  if (process.env.ALLOWED_ORIGIN && origin === process.env.ALLOWED_ORIGIN) return origin;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+  if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return origin;
+  return null;
+}
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = allowedOrigin(req);
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
   try {
     const seg = segmentsFrom(req);
-    const { status, body } = await route(req.method, seg, parseBody(req));
+    const { status, body } = await route(req.method, seg, parseBody(req), req);
     if (typeof body === 'string') {
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
       return res.status(status).send(body);

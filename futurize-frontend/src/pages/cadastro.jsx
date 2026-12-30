@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import CircularProgress from '@mui/material/CircularProgress';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
@@ -28,6 +30,7 @@ export default function Cadastro() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [capsOn, setCapsOn] = useState(false);
+  const [aceite, setAceite] = useState(false);
   const [loading, setLoading] = useState(false);
   const mounted = useRef(true);
 
@@ -52,6 +55,7 @@ export default function Cadastro() {
     }
     if (!senhaConf) e.senhaConf = 'Confirme sua senha';
     else if (senhaConf !== senha) e.senhaConf = 'As senhas não são iguais';
+    if (!aceite) e.aceite = 'É necessário aceitar a Política de Privacidade e os Termos de Uso';
     return e;
   };
 
@@ -64,7 +68,7 @@ export default function Cadastro() {
 
     setLoading(true);
     try {
-      await axios.post('/api/Usuario', { nome: nome.trim(), email: email.trim(), senha });
+      await axios.post('/api/Usuario', { nome: nome.trim(), email: email.trim(), senha, aceite: true });
       await AlertSuccess({
         title: 'Sucesso!',
         text: 'Usuário cadastrado com sucesso! Faça login para continuar.',
@@ -167,6 +171,25 @@ export default function Cadastro() {
           helperText={errors.senhaConf}
         />
         {capsOn && <p className="auth-hint warning">⚠ Caps Lock ativado</p>}
+        <FormControlLabel
+          className="auth-aceite"
+          control={
+            <Checkbox
+              checked={aceite}
+              onChange={(e) => { setAceite(e.target.checked); clear('aceite'); }}
+              color="primary"
+            />
+          }
+          label={
+            <span>
+              Li e aceito a{' '}
+              <a href="/privacidade" target="_blank" rel="noreferrer">Política de Privacidade</a>{' '}
+              e os{' '}
+              <a href="/termos" target="_blank" rel="noreferrer">Termos de Uso</a>
+            </span>
+          }
+        />
+        {errors.aceite && <p className="auth-field-error" role="alert">{errors.aceite}</p>}
         {formError && <div className="auth-alert" role="alert">{formError}</div>}
 
         <Button

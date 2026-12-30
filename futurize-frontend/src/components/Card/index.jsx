@@ -240,7 +240,6 @@ export default function Card({ index, listIndex, data }) {
       addError('Erro ao conectar-se ao backend: ' + error.message);
     }
   };
-  console.log(data.id, data);
   const openEditActivity = (activity) => {
     setFormAtividade({
       id: activity.id,

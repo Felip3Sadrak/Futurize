@@ -131,3 +131,28 @@ sem cookies de rastreamento/publicidade, sem analytics de terceiros.
 **Nota de escopo:** o backend Java legado (`futurize-backend/`) **não** está em produção
 e replica os mesmos problemas (senhas em DTOs — `DadosListagemUsuario` inclui `senha`),
 portanto não deve ser reativado sem aplicar as correções P0.
+
+## 8. Correções aplicadas (pós-auditoria)
+
+Implementado e publicado (commit da correção P0/P1):
+
+| Gap | Correção aplicada |
+|---|---|
+| G01 | Senhas com **hash scrypt** (Node crypto), migração transparente no login legado; `senha` removida de todos os DTOs/respostas |
+| G02 | **Autenticação por token HMAC** (7 dias) + **autorização por recurso**: gestor/membro/self conforme a operação; token de usuário excluído é revogado; 401 limpa a sessão no cliente |
+| G03 | Listas e respostas enriquecidas **sem senha**; diretório de usuários só para autenticados |
+| G04 | Páginas públicas **/privacidade** e **/termos**; checkbox de aceite no cadastro com **registro de versão/data no servidor** (`aceite_versao`, `aceite_em`) |
+| G06 (parcial) | Exclusão de conta desvincula `projeto.gestor` antes de apagar |
+| G07 (parcial) | Fonte Poppins **auto-hospedada** (sem Google Fonts); transferências Vercel/Neon informadas na Política |
+| G11 | **Rate-limit de login** (5 falhas/15 min) + mensagem genérica única (anti-enumeração) |
+| G12 (parcial) | Política de senha validada **no servidor** (8+ caracteres, maiúscula, minúscula, número/símbolo) e e-mail validado no servidor |
+| G13/G14 | Removidos `console.log` com dados de tarefas e o código legado `users_bd` com senhas no navegador |
+| G15 | **CORS restrito** à origem Vercel/localhost configurada |
+
+**Residuais conhecidos** (documentados, pendentes de decisão/infra): confirmação de
+e-mail por código (exige provedor de e-mail), e-mail do encarregado/canal formal do
+titular a definir, tabela de retenção e expurgo de backups/logs dos operadores,
+contratos/DPA formais de Vercel/Neon arquivados, regra de idade/consentimento
+parental (art. 14) conforme o público real — e **definição da variável
+`AUTH_SECRET` na Vercel** para os tokens não dependerem do fallback derivado da
+`DATABASE_URL`.
