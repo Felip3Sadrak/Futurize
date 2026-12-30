@@ -4,8 +4,8 @@
 .table {
   margin: clamp(1rem, 4vw, 2.5rem);
   animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #e2e8f0;
+  background: var(--fz-surface);
+  border: 1px solid var(--fz-border);
   border-radius: 20px;
   padding: clamp(1rem, 3vw, 1.75rem);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
@@ -14,7 +14,7 @@
 .titulo {
   position: relative;
   display: inline-block;
-  color: var(--font-dark);
+  color: var(--fz-ink);
   font-weight: 800;
   font-size: clamp(1.15rem, 3vw, 1.5rem);
   padding-bottom: 0.4rem;
@@ -42,7 +42,7 @@
 
 .subtitulo {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--fz-ink);
   font-size: clamp(1.05rem, 2.5vw, 1.3rem);
   margin-top: 0;
 }
@@ -65,11 +65,11 @@
 }
 
 .row {
-  background: #eef2ff;
+  background: var(--fz-row-bg);
 }
 
 .cel {
-  color: #3730a3 !important;
+  color: var(--fz-row-ink) !important;
   font-weight: 600 !important;
   white-space: nowrap;
 }

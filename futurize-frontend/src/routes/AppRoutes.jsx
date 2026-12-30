@@ -8,7 +8,8 @@ import Kanban from '../pages/kanban';
 import useAuth from '../hooks/useAuth';
 import App from '../Teste';
 import { AuthProvider } from '../context/auth';
-import { Dashboard, Calendario, Configuracoes } from '../pages/extras';
+import { Dashboard, Calendario } from '../pages/extras';
+import Configuracoes from '../pages/configuracoes';
 
 const PrivateRoute = ({ children }) => {
   const { signed } = useAuth();

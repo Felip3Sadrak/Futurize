@@ -1,16 +1,30 @@
 .Header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   padding: 9px 20px;
   min-height: 57px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--fz-header-bg);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--fz-border);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 70;
 }
+
+.MenuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fz-ink);
+  cursor: pointer;
+}
+.MenuBtn:hover { background: var(--fz-surface-hover); }
 
 .Logo {
   color: #2b3fd6;
@@ -20,30 +34,36 @@
   cursor: pointer;
   white-space: nowrap;
 }
+:root[data-theme='dark'] .Logo { color: #93c5fd; }
+
+.Spacer { flex: 1; }
 
 .ImgPessoa {
-  margin-left: auto;
   width: 38px;
   height: 38px;
   cursor: pointer;
   object-fit: cover;
+  flex: 0 0 auto;
 }
 
 .OpcoesIcon {
   display: flex;
   align-items: center;
-  color: #94a3b8;
+  color: var(--fz-muted);
   cursor: pointer;
   padding: 6px;
   border-radius: 10px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .OpcoesIcon:hover {
-  background: #f1f5ff;
-  color: #334155;
+  background: var(--fz-surface-hover);
+  color: var(--fz-ink);
 }
 
+@media (max-width: 900px) {
+  .MenuBtn { display: inline-flex; }
+}
 @media (max-width: 480px) {
-  .Header { padding: 9px 14px; }
+  .Header { padding: 9px 12px; }
   .Logo { font-size: 15px; letter-spacing: 0.16em; }
 }

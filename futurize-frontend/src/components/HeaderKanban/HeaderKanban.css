@@ -2,10 +2,10 @@
 .container-header-kanban {
   min-height: 56px;
   padding: 8px clamp(12px, 3vw, 28px);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--fz-header-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e2e8f0;
-  color: #0f172a;
+  border-bottom: 1px solid var(--fz-border);
+  color: var(--fz-ink);
   width: 100%;
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
 }
 
 .nome-header-kanban {
-  color: #0f172a;
+  color: var(--fz-ink);
   font-size: clamp(1rem, 3vw, 1.2rem);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -51,8 +51,8 @@
 
 .Estrela,
 .Lixo {
-  background-color: #f1f5ff;
-  color: #475569;
+  background-color: var(--fz-surface-hover);
+  color: var(--fz-muted);
   border-radius: 10px;
   width: 36px;
   height: 36px;

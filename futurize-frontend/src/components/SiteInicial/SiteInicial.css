@@ -603,3 +603,35 @@
   .reveal { transition: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- tema escuro (landing) ---------- */
+:root[data-theme='dark'] .SiteInicial { color: #e2e8f0; }
+:root[data-theme='dark'] .Titulo,
+:root[data-theme='dark'] .section h2,
+:root[data-theme='dark'] .stage-title,
+:root[data-theme='dark'] .feature-card h3,
+:root[data-theme='dark'] .step-card h3 { color: #f1f5f9; }
+:root[data-theme='dark'] .Subtitulo,
+:root[data-theme='dark'] .section-sub,
+:root[data-theme='dark'] .stage-desc,
+:root[data-theme='dark'] .feature-card p,
+:root[data-theme='dark'] .showcase-text p,
+:root[data-theme='dark'] .step-card p,
+:root[data-theme='dark'] .lp-footer p { color: #94a3b8; }
+:root[data-theme='dark'] .stage-card,
+:root[data-theme='dark'] .feature-card,
+:root[data-theme='dark'] .step-card { background: var(--fz-surface); border-color: var(--fz-border); }
+:root[data-theme='dark'] .lp-nav { background: var(--fz-header-bg); border-color: var(--fz-border); }
+:root[data-theme='dark'] .MenuItens a { color: #cbd5e1; }
+:root[data-theme='dark'] .mock-window { background: var(--fz-surface); border-color: var(--fz-border); }
+:root[data-theme='dark'] .mock-board { background: linear-gradient(180deg, #0f172a, #131c30); }
+:root[data-theme='dark'] .mock-col { background: rgba(19, 28, 48, 0.7); border-color: var(--fz-border); }
+:root[data-theme='dark'] .mock-card { background: #1a2742; border-color: var(--fz-border); }
+:root[data-theme='dark'] .mock-card p { color: #e2e8f0; }
+:root[data-theme='dark'] .check-list li { color: #cbd5e1; }
+:root[data-theme='dark'] .lp-footer { background: rgba(15, 23, 42, 0.7); border-top-color: var(--fz-border); }
+:root[data-theme='dark'] .btn-ghost { background: rgba(19, 28, 48, 0.8); color: #e2e8f0; border-color: var(--fz-border); }
+:root[data-theme='dark'] .MenuItens { background: transparent; }
+@media (max-width: 820px) {
+  :root[data-theme='dark'] .MenuItens { background: var(--fz-surface); border-color: var(--fz-border); }
+}

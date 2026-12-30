@@ -2,12 +2,12 @@ import styled, { css } from 'styled-components';
 
 export const Container = styled.div`
   position: relative;
-  background: #fff;
+  background: var(--fz-surface);
   border-radius: 14px;
   margin-bottom: 12px;
   padding: 14px 15px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
-  border: 1px solid #e8eef7;
+  border: 1px solid var(--fz-border);
   border-top: 5px solid #c7d7fe;
   cursor: grab;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -27,7 +27,7 @@ export const Container = styled.div`
   h4 {
     font-size: 15px;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--fz-ink);
     margin-bottom: 4px;
     overflow-wrap: anywhere;
   }
@@ -36,7 +36,7 @@ export const Container = styled.div`
     display: flex;
     align-items: center;
     font-size: 13.5px;
-    color: #475569;
+    color: var(--fz-muted);
     line-height: 1.45;
     overflow-wrap: anywhere;
   }

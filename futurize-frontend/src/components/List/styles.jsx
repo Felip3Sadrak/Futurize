@@ -8,8 +8,8 @@ export const Container = styled.div`
   flex: 0 0 300px;
   width: 300px;
   scroll-snap-align: start;
-  background: rgba(248, 250, 252, 0.85);
-  border: 1px solid #e2e8f0;
+  background: var(--fz-col-bg);
+  border: 1px solid var(--fz-border);
   border-radius: 18px;
   opacity: ${(props) => (props.done ? 0.6 : 1)};
 
@@ -28,7 +28,7 @@ export const Container = styled.div`
       font-size: 12.5px;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #475569;
+      color: var(--fz-muted);
       padding: 0 6px;
       white-space: nowrap;
       overflow: hidden;

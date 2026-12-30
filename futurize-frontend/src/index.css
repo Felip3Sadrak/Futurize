@@ -11,8 +11,33 @@
   --fz-bg: #eef2ff;
   --fz-radius: 16px;
   --fz-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --fz-surface: #ffffff;
+  --fz-surface-2: #f8fafc;
+  --fz-surface-hover: #f1f5ff;
+  --fz-border: #e2e8f0;
+  --fz-header-bg: rgba(255, 255, 255, 0.85);
+  --fz-sidebar-bg: rgba(255, 255, 255, 0.92);
+  --fz-row-bg: #eef2ff;
+  --fz-row-ink: #3730a3;
+  --fz-col-bg: rgba(248, 250, 252, 0.85);
   font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--fz-ink);
+}
+
+:root[data-theme='dark'] {
+  --fz-ink: #e2e8f0;
+  --fz-muted: #94a3b8;
+  --fz-surface: #131c30;
+  --fz-surface-2: #1a2742;
+  --fz-surface-hover: #1e2c4d;
+  --fz-border: #26334d;
+  --fz-header-bg: rgba(15, 23, 42, 0.85);
+  --fz-sidebar-bg: rgba(15, 23, 42, 0.94);
+  --fz-row-bg: #1a2742;
+  --fz-row-ink: #a5b4fc;
+  --fz-col-bg: rgba(19, 28, 48, 0.85);
+  --fz-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
 * {
@@ -33,8 +58,16 @@ body {
     radial-gradient(900px 500px at -10% 0%, rgba(59, 91, 253, 0.18), transparent 55%),
     linear-gradient(180deg, #f4f7ff 0%, #eef2ff 100%);
   color: var(--fz-ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(1000px 500px at 85% -10%, rgba(56, 120, 248, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(124, 58, 237, 0.12), transparent 55%),
+    linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
 }
 
 img {

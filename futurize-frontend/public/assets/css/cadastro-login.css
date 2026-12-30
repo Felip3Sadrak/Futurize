@@ -18,7 +18,7 @@
   width: min(100%, 1020px);
   display: grid;
   grid-template-columns: 1.02fr 1fr;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--fz-surface);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 28px;
   box-shadow: 0 30px 70px rgba(37, 63, 191, 0.2);
@@ -96,12 +96,12 @@
 .auth-title {
   font-size: clamp(1.55rem, 4vw, 2rem);
   font-weight: 800;
-  color: #0f172a;
+  color: var(--fz-ink);
   letter-spacing: -0.01em;
 }
 .auth-subtitle {
   margin: 0.5rem 0 1.5rem;
-  color: #64748b;
+  color: var(--fz-muted);
   line-height: 1.55;
 }
 
