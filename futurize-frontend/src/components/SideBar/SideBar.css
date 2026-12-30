@@ -3,50 +3,88 @@
 
 .menu-lateral {
   display: flex;
-  z-index: 0;
-  min-width: 100%;
-  min-height: 100%;
+  align-items: stretch;
+  width: 100%;
+  min-height: calc(100dvh - 57px);
+}
+
+.menu-lateral > main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 .sidebar-menu {
-  background: var(--secondary-menu);
+  background: linear-gradient(180deg, #3767d4 0%, #407bff 55%, #5b8cff 100%);
   color: #fff;
-  height: 100vh;
-  transition: all 0.5s;
+  height: calc(100dvh - 57px);
+  position: sticky;
+  top: 57px;
+  flex: 0 0 auto;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 8px 0 24px rgba(55, 103, 212, 0.18);
+  overflow: hidden;
+  z-index: 5;
 }
+
 .top_section-menu {
   display: flex;
   align-items: center;
-  padding: 20px 15px;
+  padding: 18px 15px 10px;
 }
-.logo-menu {
-  font-size: 30px;
-}
+
 .bars-menu {
   display: flex;
   font-size: 25px;
-  margin-left: 50px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 10px;
 }
+
+.bars-menu:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .link-menu {
   display: flex;
-  color: #fff;
-  padding: 10px 15px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 11px 15px;
+  margin: 2px 8px;
+  border-radius: 12px;
   gap: 15px;
-  transition: all 0.5s;
-}
-.link-menu .logout {
-  position: fixed;
-  bottom: 0;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
 }
 
 .link-menu:hover {
-  color: var(--primary-dark);
-  transition: all 0.5s;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transform: translateX(2px);
 }
+
 .active-menu {
-  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-weight: 600;
 }
+
+.link-menu.logout {
+  margin-top: 1rem;
+}
+
 .icon-menu,
 .link_text-menu {
-  font-size: 18px;
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .sidebar-menu {
+    box-shadow: 4px 0 16px rgba(55, 103, 212, 0.18);
+  }
+  .link-menu {
+    padding: 11px 12px;
+    gap: 12px;
+  }
 }

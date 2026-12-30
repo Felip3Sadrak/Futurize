@@ -2,30 +2,30 @@ import styled from 'styled-components';
 
 export const ContainerBoard = styled.div`
   display: flex;
-  padding: 30px 0;
-  height: calc(100vh - 102px);
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 14px 22px;
+  height: calc(100dvh - 113px);
+  min-height: 380px;
   width: 100%;
   overflow-x: auto;
-  position: absolute;
-  bottom: 0;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
 
-  /* Estilos da barra de rolagem */
   &::-webkit-scrollbar {
-    width: 10px;
     height: 10px;
-    padding: 5px;
   }
-
-  &::-webkit-scrollbar-track {
-    background: #f4f4f4;
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-  }
-
   &::-webkit-scrollbar-thumb {
-    background: #79a2fe;
-    border-radius: 10px;
+    background: #a5b4fc;
+    border-radius: 999px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  @media (max-width: 640px) {
+    padding: 12px 10px 16px;
+    height: calc(100dvh - 113px);
   }
 `;

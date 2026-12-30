@@ -35,3 +35,30 @@ O **Futurize** é um gerenciador de projetos acadêmicos desenvolvido para facil
 1. Clone o repositório:
    ```bash
    git clone https://github.com/seu-usuario/futurize.git
+   ```
+
+## Deploy na Vercel (front + back)
+
+O projeto roda inteiro na Vercel a partir de `futurize-frontend/`:
+
+- **Frontend**: Vite/React (`futurize-frontend/src`)
+- **Backend**: Vercel Serverless Functions em `futurize-frontend/api/`
+  (mesma API do antigo Spring Boot: `/api/Usuario`, `/api/Projeto`,
+  `/api/Atividade`, `/api/Alocacao_projeto`, `/api/Alocacao_atividade`),
+  com dados em **PostgreSQL** (as tabelas são criadas automaticamente).
+- O backend Java em `futurize-backend/` fica apenas como referência/legado.
+
+### Passo a passo
+
+1. Crie um banco PostgreSQL (ex.: [Neon](https://neon.tech) ou
+   Vercel Postgres) e copie a connection string.
+2. Na Vercel, importe este repositório e defina **Root Directory =
+   `futurize-frontend`** (framework: Vite, detectado pelo `vercel.json`).
+3. Em **Settings → Environment Variables**, cadastre:
+   - `DATABASE_URL` = connection string do PostgreSQL (obrigatória).
+   - `VITE_API_URL` = **não** definir em produção (o padrão `/api` já é
+     a função serverless; ver `.env.example`).
+4. Faça o deploy. A API pode ser testada em `https://<seu-projeto>.vercel.app/api/health`.
+
+> Sem `DATABASE_URL`, a API usa armazenamento em memória (apenas para
+> desenvolvimento local) e os dados se perdem a cada restart da função.

@@ -1,14 +1,29 @@
 .c-button {
-  min-height: 45px;
+  min-height: 44px;
   min-width: 130px;
-  border-radius: 20px;
+  border-radius: 999px !important;
   background-color: #407bff !important;
   color: #fff !important;
-  font-family: "Poppins", "Roboto", "Open Sans", "Segoe UI" !important;
+  font-family: "Poppins", "Roboto", "Open Sans", "Segoe UI", sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 20px rgba(64, 123, 255, 0.28) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+
+.c-button:hover {
+  background-color: #2f66e8 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(64, 123, 255, 0.34) !important;
 }
 
 .c-button:focus,
-.c-button:active,
-.c-button:hover {
+.c-button:active {
   outline: none !important;
+}
+
+@media (max-width: 480px) {
+  .c-button {
+    min-width: 110px;
+    min-height: 44px;
+  }
 }

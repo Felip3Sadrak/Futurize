@@ -59,7 +59,7 @@ export default function TableAlocado() {
     const fetchProjectMembers = async () => {
       try {
         const response = await axios.get(
-          `https://futurizedeploy-production.up.railway.app/Alocacao_projeto/porUser/${usuarioLogado}`
+          `/api/Alocacao_projeto/porUser/${usuarioLogado}`
         );
         if (response.status === 200) {
           const allocatedUsersData = response.data.map(
@@ -111,7 +111,7 @@ export default function TableAlocado() {
         }}
       >
         {/* Defina a altura para 600px e habilita a barra de rolagem vertical */}
-        <Table sx={{ minWidth: 1500 }} aria-label="simple table">
+        <Table sx={{ minWidth: 620 }} aria-label="simple table">
           <TableHead>
             <TableRow className="row">
               <TableCell className="cel">TÍtulo</TableCell>

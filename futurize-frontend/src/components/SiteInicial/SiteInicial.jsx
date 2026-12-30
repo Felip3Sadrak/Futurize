@@ -57,49 +57,49 @@ function SiteInicial() {
 
 
       <div id='kanban'className='MainContent'>
-        <section id="status" class="status">
-          <div class="t-status">
+        <section id="status" className="status">
+          <div className="t-status">
             <span>Board Kanban</span>
           </div>
-          <div class="cards-status">
-            <div class="backlog">
-              <div class="img-backlog"></div>
-              <span class="title-status">BACKLOG</span>
+          <div className="cards-status">
+            <div className="backlog">
+              <div className="img-backlog"></div>
+              <span className="title-status">BACKLOG</span>
               <span>Demanda total de atividades</span>
             </div>
-            <div class="sprint">
-              <div class="img-sprint"></div>
-              <span class="title-status">SPRINT BACKLOG</span>
+            <div className="sprint">
+              <div className="img-sprint"></div>
+              <span className="title-status">SPRINT BACKLOG</span>
               <span>Conjunto de atividades</span>
             </div>
-            <div class="dev">
-              <div class="img-dev"></div>
-              <span class="title-status">DEVELOPMENT</span>
+            <div className="dev">
+              <div className="img-dev"></div>
+              <span className="title-status">DEVELOPMENT</span>
               <span>O que está sendo feito</span>
             </div>
-            <div class="done-dev">
-              <div class="img-done-dev"></div>
-              <span class="title-status">DONE DEVELOPMENT</span>
+            <div className="done-dev">
+              <div className="img-done-dev"></div>
+              <span className="title-status">DONE DEVELOPMENT</span>
               <span>O que terminou de fazer</span>
             </div>
-            <div class="test">
-              <div class="img-test"></div>
-              <span class="title-status">TEST</span>
+            <div className="test">
+              <div className="img-test"></div>
+              <span className="title-status">TEST</span>
               <span>Está sendo testado</span>
             </div>
-            <div class="done-test">
-              <div class="img-done-test"></div>
-              <span class="title-status">DONE TEST</span>
+            <div className="done-test">
+              <div className="img-done-test"></div>
+              <span className="title-status">DONE TEST</span>
               <span>Terminou de ser testado</span>
             </div>
-            <div class="rework">
-              <div class="img-rework"></div>
-              <span class="title-status">REWORK</span>
+            <div className="rework">
+              <div className="img-rework"></div>
+              <span className="title-status">REWORK</span>
               <span>Finalizado, mas precisou retomar</span>
             </div>
-            <div class="done">
-              <div class="img-done"></div>
-              <span class="title-status">DONE</span>
+            <div className="done">
+              <div className="img-done"></div>
+              <span className="title-status">DONE</span>
               <span>Finalizado</span>
             </div>
           </div>

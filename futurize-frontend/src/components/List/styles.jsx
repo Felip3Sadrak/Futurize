@@ -1,55 +1,74 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  padding: 0 15px;
+  padding: 14px 12px 16px;
   height: 100%;
-  flex: 0 0 320px;
+  max-height: 100%;
+  overflow-y: auto;
+  flex: 0 0 300px;
+  width: 300px;
+  scroll-snap-align: start;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
   opacity: ${(props) => (props.done ? 0.6 : 1)};
-
-  & + div {
-    border-left: 1px solid rgba(0, 0, 0, 0.05);
-  }
 
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 42px;
+    min-height: 42px;
+    margin-bottom: 6px;
 
     h2 {
-      font-weight: 500;
-      font-size: 16px;
-      padding: 0 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: #1e293b;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     button {
-      width: 42px;
-      height: 42px;
-      border-radius: 18px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 999px;
       background: #3b5bfd;
+      color: #fff;
       border: 0;
       cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 8px 16px rgba(59, 91, 253, 0.3);
     }
   }
 
   .CamadaTime {
     display: flex;
-    margin-left: 10px;
-    color: #c8c8c8;
-    gap: 25px;
-    margin-bottom: 15px;
+    align-items: center;
+    margin-left: 6px;
+    color: #94a3b8;
+    gap: 18px;
+    margin-bottom: 12px;
+    font-size: 13px;
   }
 
-  .Camada {
-    display: flex;
-  }
-
+  .Camada,
   .Time {
     display: flex;
+    align-items: center;
+    gap: 5px;
   }
 
   ul {
     margin-top: 15px;
     display: block;
+  }
+
+  @media (max-width: 640px) {
+    flex-basis: 84vw;
+    width: 84vw;
   }
 `;

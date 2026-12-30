@@ -1,64 +1,59 @@
 .container-header-kanban {
-  height: 48px;
-  padding: 0 30px;
-  background: #6594ff;
+  min-height: 56px;
+  padding: 8px clamp(12px, 3vw, 28px);
+  background: linear-gradient(90deg, #3767d4, #407bff 60%, #6ac2ff 140%);
   color: #fff;
-  width: 1000vh;
+  width: 100%;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 20px rgba(55, 103, 212, 0.2);
 }
 
 .nome-header-kanban {
-    
   color: white;
-  font-size: 20px;
-  font-weight: 200;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 600;
   text-transform: uppercase;
-  line-height: 35px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  margin-left: 3rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 45vw;
 }
+
 .integrantes-header-kanban {
-  position: absolute;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 30px;
+}
+
+.integrantes-header-kanban > svg {
+  cursor: pointer;
+}
+
+.list {
+  padding: 0.8rem;
+}
+
+.Estrela,
+.Lixo {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  right: 2rem;
-  font-size: 35px;
-  color: #fff;
-  cursor: pointer;
-}
-.integrantes-header-kanban > div {
-  margin: 10px;
-}
-.list{
-  padding: 0.8rem;
-}
-.Estrela{
-    background-color: #407BFF;
-    margin: 10px;;
-    border-radius: 5px;
-    width: 35px;
-    height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-}
-.Lixo{
-    background-color: #407BFF;
-    margin: 10px;;
-    border-radius: 5px;
-    width: 35px;
-    height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  flex: 0 0 auto;
 }
 
-.group-list{
+.group-list {
   max-height: 300px;
   overflow-y: auto;
   overflow-x: auto;
+  min-width: min(80vw, 360px);
 }

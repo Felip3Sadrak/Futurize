@@ -1,535 +1,227 @@
-:root {
-  background-color: var(--found-light-blue);
-  font-family: var(--font-family-sans-serif);
-}
+/* Landing page — layout moderno e responsivo, sem posicionamento absoluto. */
 
-html{
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-body{
-  perspective: 1px;
-  transform-style: preserve-3d;
-  height: 100%;
-  width: 100%;
-  overflow-y: scroll;
+.SiteInicial {
   overflow-x: hidden;
 }
 
-/* Estilos da barra de rolagem */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-  padding: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F4F4F4;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #79A2FE;
-  border-radius: 10px;
-}
-
-nav {
+.SiteInicial nav {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding: 50px;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 16px clamp(16px, 4vw, 48px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
-  
-/* .LogoFuturize p {
-  color: #3E3E3E;
-  font-size: 26px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 8px;
-} */
 
 .LogoFuturize img {
-  width: 10rem;
-  display: flex;
+  width: 9.5rem;
+  max-width: 38vw;
+  display: block;
 }
 
-.MenuItens, ul, li, a {
+.MenuItens ul {
   display: flex;
   list-style: none;
-  gap: 35px;
-  font-size: 20px;
-  color: #3e3e3e;
+  gap: clamp(14px, 3vw, 34px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.MenuItens a {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #334155;
   text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.MenuItens a:hover {
+  color: #407bff;
 }
 
 .HeroContent {
-  position: absolute;
-  width: 70%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vh, 6rem) 1.25rem clamp(2rem, 6vh, 4rem);
   text-align: center;
-  transform-style: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
 }
 
 .Titulo p {
-  font-size: 70px;
+  font-size: clamp(2rem, 7vw, 4.3rem);
   font-weight: 800;
-  line-height: 70px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  background-image: linear-gradient(to right, #407BFF, #6AC2FF);
+  background-image: linear-gradient(100deg, #3767d4, #407bff 45%, #6ac2ff);
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
 }
-  
+
 .Subtitulo p {
   text-align: center;
-  color: #A1A1A1;
-  font-size: 18px;
-  line-height: 28px;
-  margin: 1rem;
+  color: #64748b;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 640px;
 }
 
-.MainContent{
-  z-index: 2;
-  position: absolute;
-  top: 100vh;
+.ButtonCriarConta .c-button,
+.ButtonCriarConta .MuiButton-root {
+  min-height: 52px;
+  padding: 0 2rem;
+  font-size: 1rem;
 }
 
-.secao{
+.MainContent {
+  width: 100%;
+}
+
+.secao {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  width: 100%;
-  height: 400px;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1rem, 4vw, 2rem);
 }
 
-.texto{
-  width: 50%;
+.secao .texto {
+  flex: 1 1 340px;
+  max-width: 560px;
 }
 
-.secao img{
-  height: 400px;
+.secao .texto h1 {
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  line-height: 1.2;
+  color: #0f172a;
+  margin-bottom: 1rem;
 }
 
-  /* Estilos para telas de 370px */
-@media (max-width: 370px) {
-  .HeroContent p {
-    font-size: 36px;
-    line-height: 40px;
-  }
-
-  .Subtitulo p {
-    font-size: 12px;
-    line-height: 18px;
-    margin: 0.5rem;
-  }
-
-  .LogoFuturize p {
-    font-size: 16px;
-    letter-spacing: 4px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    display: none;
-  }
-
-  .SignUp {
-    font-size: 12px;
-  }
+.secao .texto p {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
 }
 
-/* Estilos para telas de 500px */
-@media (max-width: 500px) {
-  .HeroContent p {
-    font-size: 42px;
-    line-height: 46px;
-  }
-
-  .Subtitulo p {
-    font-size: 14px;
-    line-height: 22px;
-    margin: 0.5rem;
-  }
-
-  .LogoFuturize p {
-    font-size: 18px;
-    letter-spacing: 4px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    display: none;
-  }
-
-  .SignUp {
-    font-size: 14px;
-  }
-}
-
-/* Estilos para telas de 600px */
-@media (max-width: 600px) {
-  .HeroContent p{
-    height: 100%;
-    font-size: 46px;
-    line-height: 50px;
-  }
-
-  .Subtitulo p {
-    font-size: 16px;
-    line-height: 24px;
-    margin: 0.5rem;
-  }
-
-  .LogoFuturize p {
-    font-size: 20px;
-    letter-spacing: 4px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    display: none;
-  }
-
-  .SignUp {
-    font-size: 16px;
-  }
-}
-
-/* Estilos para tablets (exemplo: tela com largura máxima de 768px) */
-@media (max-width: 768px) {
-  .HeroContent p {
-    font-size: 50px;
-    line-height: 54px;
-  }
-
-  .Subtitulo p {
-    font-size: 16px;
-    line-height: 24px;
-    margin: 1rem;
-  }
-  
-  .LogoFuturize p {
-    font-size: 20px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    font-size: 16px;
-  }
-
-  .SignUp {
-    font-size: 16px;
-  }
-}
-
-/* Estilos para telas de 900px */
-@media (max-width: 900px) {
-  .HeroContent p {
-    font-size: 54px;
-    line-height: 58px;
-  }
-
-  .Subtitulo p {
-    font-size: 18px;
-    line-height: 26px;
-    margin: 0.5rem;
-  }
-
-  .LogoFuturize p {
-    font-size: 24px;
-    letter-spacing: 4px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    font-size: 18px;
-    gap: 12px;
-  }
-
-  .SignUp {
-    font-size: 18px;
-  }
-}
-
-/* Estilos para telas de 1200px */
-@media (max-width: 1200px) {
-  
-  .Subtitulo p {
-    font-size: 20px;
-    line-height: 28px;
-    margin: 0.5rem;
-  }
-
-  .LogoFuturize p {
-    font-size: 26px;
-    letter-spacing: 4px;
-  }
-
-  .MenuItens,
-  .InicialUl,
-  li,
-  a {
-    font-size: 20px;
-    gap: 14px;
-  }
-
-  .SignUp {
-    font-size: 20px;
-  }
-}
-/* statusss */
-
-
-.status {
-  width: 100%;
-  height: 110vh;
-}
-.status .t-status {
-  color: #407BFF;
-  font-size: 4vh;
-  font-weight: 900;
-  width: 100%;
-  text-align: center;
-  background-color: transparent;
-  padding-top: 4%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-}
-@media (max-width: 838px) {
-  .status .t-status {
-    padding-top: 2%;
-  }
-}
-.status .t-status .barra {
-  width: 60px;
-  height: 5px;
-  background-color: #3767D4;
-}
-.status .cards-status {
+.secao img {
+  flex: 1 1 300px;
+  max-width: 520px;
   width: 100%;
   height: auto;
-  display: flex;
-  flex-wrap: wrap;
-  text-align: center;
-  align-items: center;
-  justify-content: space-evenly;
+  border-radius: 20px;
 }
-.status .cards-status .backlog, .status .cards-status .sprint, .status .cards-status .dev, .status .cards-status .done-dev, .status .cards-status .test, .status .cards-status .done-test, .status .cards-status .done, .status .cards-status .rework {
-  margin: 2%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20%;
-  height: 40vh;
-  background-color: #ECF1F8;
-  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.021);
-  border-radius: 12px;
+
+/* Status / Kanban cards */
+.status {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2rem) 0;
+}
+
+.status .t-status {
+  color: #3767d4;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.status .cards-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.status .cards-status > div {
   display: flex;
   flex-direction: column;
-  transition: 0.4s;
-}
-.status .cards-status .backlog:hover, .status .cards-status .sprint:hover, .status .cards-status .dev:hover, .status .cards-status .done-dev:hover, .status .cards-status .test:hover, .status .cards-status .done-test:hover, .status .cards-status .done:hover, .status .cards-status .rework:hover{
-  background: linear-gradient(45deg, #9bb9fc, #DFE8FF);
-  transform: translateY(-5px) !important;
-  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.116);
-  transition: 0.4s;
-  color: #fff;
-}
-@media (max-width: 838px) {
-  .status .cards-status .backlog, .status .cards-status .sprint, .status .cards-status .dev, .status .cards-status .done-dev, .status .cards-status .test, .status .cards-status .done-test, .status .cards-status .rework, .status .cards-status .done {
-    width: 150px;
-    height: 20vh;
-  }
-}
-.status .cards-status .backlog .img-backlog {
-  width: 90%;
-  height: 90%;
-  background-image: url("../../../public/assets/img/1.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .backlog .img-backlog {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .sprint .img-sprint {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/2.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .sprint .img-sprint {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .dev .img-dev {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/3.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .dev .img-dev {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .done-dev .img-done-dev {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/4.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .done-dev .img-done-dev {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .test .img-test {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/5.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .test .img-test {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .done-test .img-done-test {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/6.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .done-test .img-done-test {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.status .cards-status .rework .img-rework {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/7.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .rework .img-rework {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.title-status{
-  font-size: 25px;
-  font-weight: 900;
-}
-
-.status .cards-status .done .img-done {
-  width: 100%;
-  height: 100%;
-  background-image: url("../../../public/assets/img/8.png");
-  background-repeat: no-repeat; /* Evita que a imagem se repita */
-  background-size: cover; /* Garante que a imagem cubra todo o elemento */
-  image-rendering: auto;
-  background-size: 80%;
-  margin: 0 auto;
-  background-position: center;
-}
-@media (max-width: 838px) {
-  .status .cards-status .done .img-done {
-    width: 50px;
-    height: 50px;
-    background-size: 50px;
-  }
-}
-.title-status{
-  font-size: 25px;
-  font-weight: 900;
-  margin-bottom: 10px;
-}
-span{
-  margin-bottom: 30px;
-}
-.Wave {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
   text-align: center;
+  gap: 0.35rem;
+  padding: 1.1rem 0.8rem 1.3rem;
+  background: linear-gradient(180deg, #ffffff, #eef3ff);
+  border: 1px solid #dbe6fb;
+  box-shadow: 0 10px 24px rgba(55, 103, 212, 0.08);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-footer img {
-  position: fixed;
-  bottom: 0;
-  left: 0;  
-  max-width: 100%;
+.status .cards-status > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 32px rgba(55, 103, 212, 0.16);
+}
+
+.status .cards-status > div > span:last-child {
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.status .cards-status .title-status {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.02em;
+}
+
+.status .cards-status [class^="img-"] {
+  width: 84px;
+  height: 84px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  margin-bottom: 0.4rem;
+}
+
+.status .cards-status .img-backlog { background-image: url("../../../public/assets/img/1.png"); }
+.status .cards-status .img-sprint { background-image: url("../../../public/assets/img/2.png"); }
+.status .cards-status .img-dev { background-image: url("../../../public/assets/img/3.png"); }
+.status .cards-status .img-done-dev { background-image: url("../../../public/assets/img/4.png"); }
+.status .cards-status .img-test { background-image: url("../../../public/assets/img/5.png"); }
+.status .cards-status .img-done-test { background-image: url("../../../public/assets/img/6.png"); }
+.status .cards-status .img-rework { background-image: url("../../../public/assets/img/7.png"); }
+.status .cards-status .img-done { background-image: url("../../../public/assets/img/8.png"); }
+
+.Wave {
   width: 100%;
+  line-height: 0;
+}
+
+.Wave img {
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .SiteInicial nav {
+    justify-content: center;
+    text-align: center;
+  }
+  .MenuItens ul {
+    gap: 12px;
+  }
+  .MenuItens a {
+    font-size: 0.88rem;
+  }
+  .secao {
+    text-align: center;
+  }
+  .status .cards-status {
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  }
 }
